@@ -3,138 +3,466 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects – Tristin Porter</title>
+    <title>Projects - Tristin Porter</title>
 
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --secondary: #8b5cf6;
+            --accent: #ec4899;
+            --bg-dark: #0f172a;
+            --bg-darker: #020617;
+            --text-light: #e2e8f0;
+            --text-muted: #94a3b8;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             margin: 0;
             padding: 0;
-            font-family: system-ui, sans-serif;
-            background: #f4f4f4;
-            color: #222;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 100%);
+            color: var(--text-light);
+            overflow-x: hidden;
         }
 
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary-light);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Header */
         header {
-            background: #111;
-            color: white;
-            padding: 50px 20px;
+            padding: 8rem 2rem 4rem;
             text-align: center;
         }
 
         header h1 {
-            font-size: 2.8rem;
-            margin: 0;
+            font-size: clamp(2.5rem, 6vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--secondary) 50%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 0.8s ease-out;
         }
 
-        header h2 {
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        header p {
             font-size: 1.2rem;
-            font-weight: 300;
-            margin-top: 10px;
-            color: #ccc;
-        }
-
-        .section {
-            max-width: 1000px;
-            margin: 40px auto;
-            padding: 0 20px;
-            text-align: center;
-        }
-
-        .divider {
-            width: 80px;
-            height: 4px;
-            background: #0078ff;
-            margin: 30px auto;
-            border-radius: 2px;
-        }
-
-        /* --- Cover Flow Styles --- */
-
-        :root {
-            --cover-size: 18rem;
-        }
-
-        @media (max-width: 1024px) {
-            :root { --cover-size: 12rem; }
-        }
-
-        @media (max-width: 600px) {
-            :root { --cover-size: 8rem; }
-        }
-
-        .cards-wrapper {
-            width: 100vw;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            background: rgba(0, 0, 0, 0.1);
-            padding: 40px 0;
-        }
-
-        .cards {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-            width: max-content;
+            color: var(--text-muted);
+            max-width: 700px;
             margin: 0 auto;
-            padding: 0 20px;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
         }
 
-        .cards li {
-            scroll-snap-align: center;
-            width: var(--cover-size);
-            height: var(--cover-size);
+        /* Projects Container */
+        .projects-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+
+        .project-card {
+            background: rgba(99, 102, 241, 0.05);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
             position: relative;
         }
 
-        .cards li img {
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.3);
+        }
+
+        .project-image {
             width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.3s ease;
-            -webkit-box-reflect: below 1em linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.4));
+            height: 250px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-image::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent,
+                rgba(255, 255, 255, 0.1),
+                transparent
+            );
+            animation: shine 3s ease-in-out infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        .project-tech {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .tech-tag {
+            background: rgba(99, 102, 241, 0.2);
+            color: var(--primary-light);
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .project-content p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .project-link {
+            flex: 1;
+            padding: 0.6rem 1rem;
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            text-decoration: none;
             border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
         }
 
-        .cards li img:hover {
-            transform: scale(1.1);
+        .project-link:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
         }
 
+        .project-link.secondary {
+            background: rgba(99, 102, 241, 0.2);
+            color: var(--primary-light);
+        }
+
+        .project-link.secondary:hover {
+            background: rgba(99, 102, 241, 0.3);
+        }
+
+        /* Footer */
         footer {
             text-align: center;
-            padding: 30px;
-            margin-top: 60px;
-            font-size: 0.9rem;
-            color: #777;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(99, 102, 241, 0.1);
+            color: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
         }
     </style>
 </head>
 
 <body>
+    <nav>
+        <div class="container">
+            <div class="logo">Tristin Porter</div>
+            <ul class="nav-links">
+                <li><a href="/index.html">Home</a></li>
+                <li><a href="/Projects.html">Projects</a></li>
+                <li><a href="/Documents.html">Papers</a></li>
+            </ul>
+        </div>
+    </nav>
 
-<header>
-    <h1>Projects Gallery</h1>
-    <h2>Interactive Cover‑Flow Showcase</h2>
-</header>
+    <header>
+        <h1>Projects Gallery</h1>
+        <p>Explore my software projects, research tools, and engineering builds.</p>
+    </header>
 
-<div class="section">
-    <div class="divider"></div>
-    <p>Browse through my software projects, research tools, and long‑term engineering builds.</p>
-</div>
+    <div class="projects-container">
+        <div class="projects-grid">
+            <!-- Project 1 -->
+            <div class="project-card">
+                <div class="project-image">🔧</div>
+                <div class="project-content">
+                    <h3>Compiler Framework</h3>
+                    <div class="project-tech">
+                        <span class="tech-tag">Rust</span>
+                        <span class="tech-tag">LLVM</span>
+                        <span class="tech-tag">Parser</span>
+                    </div>
+                    <p>A modern compiler framework with advanced type inference and optimization capabilities.</p>
+                    <div class="project-links">
+                        <a href="#" class="project-link">View Project</a>
+                        <a href="#" class="project-link secondary">GitHub</a>
+                    </div>
+                </div>
+            </div>
 
-<div class="cards-wrapper">
-    <ul class="cards">
-        <!-- Replace these with your real project images -->
-        <li><img src="assets/project1.jpg" alt="Project 1"></li>
-        <li><img src="assets/project2.jpg" alt="Project 2"></li>
-        <li><img src="assets/project3.jpg" alt="Project 3"></li>
-        <li><img src="assets/project4.jpg" alt="Project 4"></li>
-        <li><img src="assets/project5.jpg" alt="Project 5"></li>
-    </ul>
-</div>
+            <!-- Project 2 -->
+            <div class="project-card">
+                <div class="project-image">🌐</div>
+                <div class="project-content">
+                    <h3>Web Application Framework</h3>
+                    <div class="project-tech">
+                        <span class="tech-tag">TypeScript</span>
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">Node.js</span>
+                    </div>
+                    <p>Full-stack web framework with real-time capabilities and microservices architecture.</p>
+                    <div class="project-links">
+                        <a href="#" class="project-link">View Project</a>
+                        <a href="#" class="project-link secondary">GitHub</a>
+                    </div>
+                </div>
+            </div>
 
-<footer>
-    © 2026 Tristin Porter — All Rights Reserved
-</footer>
+            <!-- Project 3 -->
+            <div class="project-card">
+                <div class="project-image">📊</div>
+                <div class="project-content">
+                    <h3>Data Analysis Platform</h3>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">ML</span>
+                        <span class="tech-tag">Analytics</span>
+                    </div>
+                    <p>Comprehensive data analysis platform with machine learning integration and visualization.</p>
+                    <div class="project-links">
+                        <a href="#" class="project-link">View Project</a>
+                        <a href="#" class="project-link secondary">GitHub</a>
+                    </div>
+                </div>
+            </div>
 
+            <!-- Project 4 -->
+            <div class="project-card">
+                <div class="project-image">🔐</div>
+                <div class="project-content">
+                    <h3>Security Tools Suite</h3>
+                    <div class="project-tech">
+                        <span class="tech-tag">Go</span>
+                        <span class="tech-tag">Security</span>
+                        <span class="tech-tag">Cryptography</span>
+                    </div>
+                    <p>Collection of security tools for penetration testing and vulnerability assessment.</p>
+                    <div class="project-links">
+                        <a href="#" class="project-link">View Project</a>
+                        <a href="#" class="project-link secondary">GitHub</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 5 -->
+            <div class="project-card">
+                <div class="project-image">⚡</div>
+                <div class="project-content">
+                    <h3>Performance Profiler</h3>
+                    <div class="project-tech">
+                        <span class="tech-tag">C++</span>
+                        <span class="tech-tag">Performance</span>
+                        <span class="tech-tag">Tools</span>
+                    </div>
+                    <p>Advanced performance profiling tool for identifying bottlenecks in complex systems.</p>
+                    <div class="project-links">
+                        <a href="#" class="project-link">View Project</a>
+                        <a href="#" class="project-link secondary">GitHub</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 6 -->
+            <div class="project-card">
+                <div class="project-image">🤖</div>
+                <div class="project-content">
+                    <h3>AI Assistant Framework</h3>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">AI/ML</span>
+                        <span class="tech-tag">NLP</span>
+                    </div>
+                    <p>Extensible AI assistant framework with natural language processing capabilities.</p>
+                    <div class="project-links">
+                        <a href="#" class="project-link">View Project</a>
+                        <a href="#" class="project-link secondary">GitHub</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 7 -->
+            <div class="project-card">
+                <div class="project-image">📱</div>
+                <div class="project-content">
+                    <h3>Mobile Development Kit</h3>
+                    <div class="project-tech">
+                        <span class="tech-tag">React Native</span>
+                        <span class="tech-tag">Mobile</span>
+                        <span class="tech-tag">Cross-platform</span>
+                    </div>
+                    <p>Cross-platform mobile development kit with native performance and modern UI components.</p>
+                    <div class="project-links">
+                        <a href="#" class="project-link">View Project</a>
+                        <a href="#" class="project-link secondary">GitHub</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 8 -->
+            <div class="project-card">
+                <div class="project-image">🗄️</div>
+                <div class="project-content">
+                    <h3>Database Engine</h3>
+                    <div class="project-tech">
+                        <span class="tech-tag">Rust</span>
+                        <span class="tech-tag">Database</span>
+                        <span class="tech-tag">Systems</span>
+                    </div>
+                    <p>High-performance database engine with advanced indexing and query optimization.</p>
+                    <div class="project-links">
+                        <a href="#" class="project-link">View Project</a>
+                        <a href="#" class="project-link secondary">GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Tristin Porter. All rights reserved.</p>
+    </footer>
 </body>
 </html>
