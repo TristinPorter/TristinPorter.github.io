@@ -379,7 +379,7 @@
     <div class="papers-container">
         <div class="papers-grid">
             <!-- Real Paper -->
-            <div class="paper-card" onclick="openPDF('/Documents/AG-LL.pdf')">
+            <div class="paper-card" onclick="openPDF('/Documents/AG-LL.pdf')" tabindex="0" role="button" aria-label="Open AG-LL paper in viewer" onkeydown="if(event.key==='Enter'||event.key===' ')openPDF('/Documents/AG-LL.pdf')">
                 <div class="paper-icon">📄</div>
                 <h3>AG-LL: Deterministic Attribute-Grammar Parser</h3>
                 <div class="paper-meta">
@@ -466,7 +466,7 @@
     <!-- PDF Modal -->
     <div class="modal" id="pdfModal">
         <div class="modal-content">
-            <button class="modal-close" onclick="closePDF()">×</button>
+            <button class="modal-close" onclick="closePDF()" aria-label="Close PDF viewer">×</button>
             <iframe class="pdf-viewer" id="pdfViewer"></iframe>
         </div>
     </div>
